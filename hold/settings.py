@@ -1,4 +1,3 @@
-import asyncio
 from functools import cached_property
 
 import corio
@@ -35,11 +34,6 @@ class Settings(sets.Base,cli_parse_args=True):
         from hold.api import DNS
 
         try:
-            await DNS.start(settings.server)
+            await DNS.start(self.server)
         except KeyboardInterrupt:
             logger.info(f'Closed {paths.name}.')
-
-
-
-settings = Settings()
-settings

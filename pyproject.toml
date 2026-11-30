@@ -11,11 +11,22 @@ org_github = "fmtr"
 org_friendly = "Frontmatter AI"
 is_client = false
 services = []
+editables = ["corio"]
 keywords = ["dns", "ad blocking", "home lab", "rewrite", "dns over https"]
 is_pypi = false
 is_dockerhub = false
 
 [tool.corio.metadata.setup]
+
+[tool.corio.dependencies]
+install = ["corio[api,caching,debug,dns,http,patterns,sets,yaml]~=2.21.5"]
+test = ["pytest", "pytest-asyncio"]
+
+[tool.corio.test-envs]
+dev = ["dev"]
+
+[tool.setuptools]
+include-package-data = false
 
 [tool.setuptools.packages.find]
 where = ["."]
@@ -23,20 +34,34 @@ include = ["hold*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-hold = ["pyproject.package.toml", "assets/**"]
+hold = ["pyproject.package.toml", "**/assets/**"]
 
 [tool.uv.sources.corio]
 path = "../corio"
 editable = true
 
+[tool.uv.config-settings-package.corio]
+editable_mode = "compat"
+
 [tool.tox]
 requires = ["tox>=4.22", "tox-uv>=1"]
-env_list = ["hold"]
+env_list = ["prod"]
 
-[tool.tox.env.hold]
+[tool.tox.env.dev]
+description = "Run hold tests."
+deps = ["-e ../corio[api,caching,debug,dns,http,patterns,sets,yaml]", "pytest", "pytest-asyncio"]
+commands = [["python", "-m", "pytest", "-q", "{posargs:hold/tests}"]]
+install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
+skip_install = true
+
+[tool.tox.env.prod]
 description = "Run hold tests."
 deps = ["pytest", "pytest-asyncio"]
 commands = [["python", "-m", "pytest", "-q", "{posargs:hold/tests}"]]
+install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
 
 [project]
 name = "hold"
@@ -46,10 +71,11 @@ readme = "README.md"
 license = "Apache-2.0"
 keywords = ["dns", "ad blocking", "home lab", "rewrite", "dns over https"]
 requires-python = ">=3.14"
-dependencies = ["corio[api,caching,debug,dns,http,logging,patterns,sets,version.dev,yaml]~=2.15.13"]
+dependencies = ["corio[api,caching,debug,dns,http,patterns,sets,yaml]~=2.21.5"]
 
 [project.optional-dependencies]
 test = ["pytest", "pytest-asyncio"]
+all = ["pytest", "pytest-asyncio"]
 
 [[project.authors]]
 name = "Frontmatter AI"

@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.14"
 
 [[package]]
@@ -42,6 +42,15 @@ wheels = [
 ]
 
 [[package]]
+name = "cached-classproperty"
+version = "1.1.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/ea/63/fbc7b92eb9514c399d24f31b93d036fd5475961ca57d3945a03c25a77e4e/cached_classproperty-1.1.0.tar.gz", hash = "sha256:f012b314d6a797270ebab9df1b1869596d7bf12ec37d7e60d03976224bfbcefd", size = 2744, upload-time = "2025-05-17T18:57:59.407Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1c/07/c976fe9a93a5c2ded2791e401cb5ea00989a65488ffcadf9c36073d627ba/cached_classproperty-1.1.0-py3-none-any.whl", hash = "sha256:7c9f6a17d924ec89f45436bf57ae2619f412092b1ae4ac4d21d90b9763a89b4b", size = 3062, upload-time = "2025-05-17T18:57:57.696Z" },
+]
+
+[[package]]
 name = "cachetools"
 version = "7.1.6"
 source = { registry = "https://pypi.org/simple" }
@@ -52,11 +61,11 @@ wheels = [
 
 [[package]]
 name = "certifi"
-version = "2026.4.22"
+version = "2026.11.20"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/25/ee/6caf7a40c36a1220410afe15a1cc64993a1f864871f698c0f93acb72842a/certifi-2026.4.22.tar.gz", hash = "sha256:8d455352a37b71bf76a79caa83a3d6c25afee4a385d632127b6afb3963f1c580", size = 137077, upload-time = "2026-04-22T11:26:11.191Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz", hash = "sha256:af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e", size = 128901, upload-time = "2026-11-20T23:37:49.522Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/22/30/7cd8fdcdfbc5b869528b079bfb76dcdf6056b1a2097a662e5e8c04f42965/certifi-2026.4.22-py3-none-any.whl", hash = "sha256:3cb2210c8f88ba2318d29b0388d1023c8492ff72ecdde4ebdaddbb13a31b1c4a", size = 135707, upload-time = "2026-04-22T11:26:09.372Z" },
+    { url = "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl", hash = "sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f", size = 127913, upload-time = "2026-11-20T23:37:48.117Z" },
 ]
 
 [[package]]
@@ -123,14 +132,24 @@ wheels = [
 
 [[package]]
 name = "corio"
-version = "2.8.22"
+version = "2.21.5"
 source = { editable = "../corio" }
+dependencies = [
+    { name = "cached-classproperty" },
+    { name = "certifi" },
+    { name = "logfire" },
+    { name = "opentelemetry-exporter-otlp-proto-http" },
+    { name = "opentelemetry-sdk" },
+    { name = "semver" },
+]
 
 [package.optional-dependencies]
 api = [
     { name = "fastapi" },
     { name = "httpx" },
     { name = "logfire", extra = ["fastapi"] },
+    { name = "opentelemetry-exporter-otlp-proto-http" },
+    { name = "opentelemetry-sdk" },
     { name = "pycountry" },
     { name = "pydantic" },
     { name = "pydantic-extra-types" },
@@ -150,14 +169,15 @@ dns = [
     { name = "httpx" },
     { name = "httpx-retries" },
     { name = "logfire", extra = ["httpx"] },
+    { name = "opentelemetry-exporter-otlp-proto-http" },
+    { name = "opentelemetry-sdk" },
 ]
 http = [
     { name = "httpx" },
     { name = "httpx-retries" },
     { name = "logfire", extra = ["httpx"] },
-]
-logging = [
-    { name = "logfire" },
+    { name = "opentelemetry-exporter-otlp-proto-http" },
+    { name = "opentelemetry-sdk" },
 ]
 patterns = [
     { name = "regex" },
@@ -169,9 +189,6 @@ sets = [
     { name = "pydantic-settings" },
     { name = "pyyaml" },
     { name = "yamlscript" },
-]
-version-dev = [
-    { name = "semver" },
 ]
 yaml = [
     { name = "pyyaml" },
@@ -196,9 +213,11 @@ requires-dist = [
     { name = "build", marker = "extra == 'all'" },
     { name = "build", marker = "extra == 'dev'" },
     { name = "build", marker = "extra == 'infra'" },
+    { name = "cached-classproperty" },
     { name = "cachetools", marker = "extra == 'all'" },
     { name = "cachetools", marker = "extra == 'caching'" },
     { name = "cachetools", marker = "extra == 'dns'" },
+    { name = "certifi", specifier = ">=2026.10.23" },
     { name = "contexttimer", marker = "extra == 'all'" },
     { name = "contexttimer", marker = "extra == 'profiling'" },
     { name = "dask", extras = ["bag"], marker = "extra == 'all'" },
@@ -206,8 +225,7 @@ requires-dist = [
     { name = "decode-config", marker = "extra == 'all'" },
     { name = "decode-config", marker = "extra == 'tasmota'" },
     { name = "deepdiff", marker = "extra == 'all'" },
-    { name = "deepdiff", marker = "extra == 'db-search'" },
-    { name = "deepdiff", marker = "extra == 'dev'" },
+    { name = "deepdiff", marker = "extra == 'db-search-compute'" },
     { name = "deepdiff", marker = "extra == 'metrics'" },
     { name = "deepdiff", marker = "extra == 'semantic'" },
     { name = "deepdiff", marker = "extra == 'tabular'" },
@@ -244,13 +262,15 @@ requires-dist = [
     { name = "filetype", marker = "extra == 'all'" },
     { name = "filetype", marker = "extra == 'path-type'" },
     { name = "flagembedding", marker = "extra == 'all'" },
-    { name = "flagembedding", marker = "extra == 'db-search'" },
-    { name = "flagembedding", marker = "extra == 'dev'" },
-    { name = "flet", extras = ["all"], marker = "extra == 'all'", specifier = "<0.80.0" },
-    { name = "flet", extras = ["all"], marker = "extra == 'interface'", specifier = "<0.80.0" },
+    { name = "flagembedding", marker = "extra == 'db-search-compute'" },
+    { name = "flet", extras = ["all"], marker = "extra == 'all'", specifier = ">=1.1.0" },
+    { name = "flet", extras = ["all"], marker = "extra == 'dev'", specifier = ">=1.1.0" },
+    { name = "flet", extras = ["all"], marker = "extra == 'interface'", specifier = ">=1.1.0" },
     { name = "flet-video", marker = "extra == 'all'" },
+    { name = "flet-video", marker = "extra == 'dev'" },
     { name = "flet-video", marker = "extra == 'interface'" },
     { name = "flet-webview", marker = "extra == 'all'" },
+    { name = "flet-webview", marker = "extra == 'dev'" },
     { name = "flet-webview", marker = "extra == 'interface'" },
     { name = "google-api-python-client", marker = "extra == 'all'" },
     { name = "google-api-python-client", marker = "extra == 'google-api'" },
@@ -267,6 +287,8 @@ requires-dist = [
     { name = "httpx", marker = "extra == 'all'" },
     { name = "httpx", marker = "extra == 'api'" },
     { name = "httpx", marker = "extra == 'api-mcp'" },
+    { name = "httpx", marker = "extra == 'db-search'" },
+    { name = "httpx", marker = "extra == 'db-search-compute'" },
     { name = "httpx", marker = "extra == 'dev'" },
     { name = "httpx", marker = "extra == 'dhcp'" },
     { name = "httpx", marker = "extra == 'dns'" },
@@ -274,6 +296,8 @@ requires-dist = [
     { name = "httpx", marker = "extra == 'infra'" },
     { name = "httpx", marker = "extra == 'webhook'" },
     { name = "httpx-retries", marker = "extra == 'all'" },
+    { name = "httpx-retries", marker = "extra == 'db-search'" },
+    { name = "httpx-retries", marker = "extra == 'db-search-compute'" },
     { name = "httpx-retries", marker = "extra == 'dev'" },
     { name = "httpx-retries", marker = "extra == 'dhcp'" },
     { name = "httpx-retries", marker = "extra == 'dns'" },
@@ -282,13 +306,13 @@ requires-dist = [
     { name = "httpx-retries", marker = "extra == 'webhook'" },
     { name = "huggingface-hub", marker = "extra == 'all'" },
     { name = "huggingface-hub", marker = "extra == 'hfh'" },
-    { name = "json-repair", marker = "extra == 'all'" },
-    { name = "json-repair", marker = "extra == 'json-fix'" },
-    { name = "logfire", marker = "extra == 'ai-client'" },
+    { name = "logfire" },
     { name = "logfire", marker = "extra == 'all'" },
     { name = "logfire", marker = "extra == 'api'" },
     { name = "logfire", marker = "extra == 'api-mcp'" },
     { name = "logfire", marker = "extra == 'cli'" },
+    { name = "logfire", marker = "extra == 'db-search'" },
+    { name = "logfire", marker = "extra == 'db-search-compute'" },
     { name = "logfire", marker = "extra == 'dev'" },
     { name = "logfire", marker = "extra == 'dhcp'" },
     { name = "logfire", marker = "extra == 'dns'" },
@@ -305,6 +329,8 @@ requires-dist = [
     { name = "logfire", extras = ["fastapi"], marker = "extra == 'dev'" },
     { name = "logfire", extras = ["fastapi"], marker = "extra == 'infra'" },
     { name = "logfire", extras = ["httpx"], marker = "extra == 'all'" },
+    { name = "logfire", extras = ["httpx"], marker = "extra == 'db-search'" },
+    { name = "logfire", extras = ["httpx"], marker = "extra == 'db-search-compute'" },
     { name = "logfire", extras = ["httpx"], marker = "extra == 'dev'" },
     { name = "logfire", extras = ["httpx"], marker = "extra == 'dhcp'" },
     { name = "logfire", extras = ["httpx"], marker = "extra == 'dns'" },
@@ -332,28 +358,56 @@ requires-dist = [
     { name = "mkdocstrings", extras = ["python"], marker = "extra == 'doc'" },
     { name = "mkdocstrings", extras = ["python"], marker = "extra == 'infra'" },
     { name = "odfpy", marker = "extra == 'all'" },
-    { name = "odfpy", marker = "extra == 'db-search'" },
-    { name = "odfpy", marker = "extra == 'dev'" },
+    { name = "odfpy", marker = "extra == 'db-search-compute'" },
     { name = "odfpy", marker = "extra == 'metrics'" },
     { name = "odfpy", marker = "extra == 'semantic'" },
     { name = "odfpy", marker = "extra == 'tabular'" },
-    { name = "ollama", marker = "extra == 'ai-client'" },
-    { name = "ollama", marker = "extra == 'all'" },
-    { name = "openai", marker = "extra == 'ai-client'" },
     { name = "openai", marker = "extra == 'all'" },
     { name = "openai", marker = "extra == 'openai-api'" },
     { name = "openpyxl", marker = "extra == 'all'" },
-    { name = "openpyxl", marker = "extra == 'db-search'" },
-    { name = "openpyxl", marker = "extra == 'dev'" },
+    { name = "openpyxl", marker = "extra == 'db-search-compute'" },
     { name = "openpyxl", marker = "extra == 'metrics'" },
     { name = "openpyxl", marker = "extra == 'semantic'" },
     { name = "openpyxl", marker = "extra == 'tabular'" },
+    { name = "opentelemetry-exporter-otlp-proto-http" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'all'" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'api'" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'api-mcp'" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'cli'" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'db-search'" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'db-search-compute'" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'dev'" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'dhcp'" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'dns'" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'http'" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'infra'" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'logging'" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'process'" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'sec'" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'secrets'" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'webhook'" },
+    { name = "opentelemetry-sdk" },
+    { name = "opentelemetry-sdk", marker = "extra == 'all'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'api'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'api-mcp'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'cli'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'db-search'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'db-search-compute'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'dev'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'dhcp'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'dns'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'http'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'infra'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'logging'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'process'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'sec'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'secrets'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'webhook'" },
     { name = "packaging", marker = "extra == 'all'" },
     { name = "packaging", marker = "extra == 'dev'" },
     { name = "packaging", marker = "extra == 'infra'" },
     { name = "pandas", marker = "extra == 'all'" },
-    { name = "pandas", marker = "extra == 'db-search'" },
-    { name = "pandas", marker = "extra == 'dev'" },
+    { name = "pandas", marker = "extra == 'db-search-compute'" },
     { name = "pandas", marker = "extra == 'metrics'" },
     { name = "pandas", marker = "extra == 'semantic'" },
     { name = "pandas", marker = "extra == 'tabular'" },
@@ -362,45 +416,46 @@ requires-dist = [
     { name = "playwright", marker = "extra == 'all'", specifier = "==1.61.0" },
     { name = "playwright", marker = "extra == 'browsers'", specifier = "==1.61.0" },
     { name = "pycountry", marker = "extra == 'ai'" },
-    { name = "pycountry", marker = "extra == 'ai-client'" },
     { name = "pycountry", marker = "extra == 'all'" },
     { name = "pycountry", marker = "extra == 'api'" },
     { name = "pycountry", marker = "extra == 'api-mcp'" },
     { name = "pycountry", marker = "extra == 'cli'" },
     { name = "pycountry", marker = "extra == 'db-search'" },
+    { name = "pycountry", marker = "extra == 'db-search-compute'" },
     { name = "pycountry", marker = "extra == 'dev'" },
     { name = "pycountry", marker = "extra == 'dm'" },
     { name = "pycountry", marker = "extra == 'infra'" },
+    { name = "pycountry", marker = "extra == 'interface'" },
     { name = "pycountry", marker = "extra == 'pdf'" },
     { name = "pycountry", marker = "extra == 'sec'" },
     { name = "pycountry", marker = "extra == 'secrets'" },
     { name = "pycountry", marker = "extra == 'sets'" },
     { name = "pydantic", marker = "extra == 'ai'" },
-    { name = "pydantic", marker = "extra == 'ai-client'" },
     { name = "pydantic", marker = "extra == 'all'" },
     { name = "pydantic", marker = "extra == 'api'" },
     { name = "pydantic", marker = "extra == 'api-mcp'" },
     { name = "pydantic", marker = "extra == 'cli'" },
     { name = "pydantic", marker = "extra == 'db-search'" },
+    { name = "pydantic", marker = "extra == 'db-search-compute'" },
     { name = "pydantic", marker = "extra == 'dev'" },
     { name = "pydantic", marker = "extra == 'dm'" },
     { name = "pydantic", marker = "extra == 'infra'" },
+    { name = "pydantic", marker = "extra == 'interface'" },
     { name = "pydantic", marker = "extra == 'pdf'" },
     { name = "pydantic", marker = "extra == 'sec'" },
     { name = "pydantic", marker = "extra == 'secrets'" },
     { name = "pydantic", marker = "extra == 'sets'" },
-    { name = "pydantic-ai-slim", extras = ["logfire", "openai"], marker = "extra == 'ai-client'" },
-    { name = "pydantic-ai-slim", extras = ["logfire", "openai"], marker = "extra == 'all'" },
     { name = "pydantic-extra-types", marker = "extra == 'ai'" },
-    { name = "pydantic-extra-types", marker = "extra == 'ai-client'" },
     { name = "pydantic-extra-types", marker = "extra == 'all'" },
     { name = "pydantic-extra-types", marker = "extra == 'api'" },
     { name = "pydantic-extra-types", marker = "extra == 'api-mcp'" },
     { name = "pydantic-extra-types", marker = "extra == 'cli'" },
     { name = "pydantic-extra-types", marker = "extra == 'db-search'" },
+    { name = "pydantic-extra-types", marker = "extra == 'db-search-compute'" },
     { name = "pydantic-extra-types", marker = "extra == 'dev'" },
     { name = "pydantic-extra-types", marker = "extra == 'dm'" },
     { name = "pydantic-extra-types", marker = "extra == 'infra'" },
+    { name = "pydantic-extra-types", marker = "extra == 'interface'" },
     { name = "pydantic-extra-types", marker = "extra == 'pdf'" },
     { name = "pydantic-extra-types", marker = "extra == 'sec'" },
     { name = "pydantic-extra-types", marker = "extra == 'secrets'" },
@@ -458,20 +513,22 @@ requires-dist = [
     { name = "pyyaml", marker = "extra == 'sets'" },
     { name = "pyyaml", marker = "extra == 'yaml'" },
     { name = "pyyaml", marker = "extra == 'yml'" },
+    { name = "qdrant-client", marker = "extra == 'all'" },
+    { name = "qdrant-client", marker = "extra == 'db-search'" },
+    { name = "qdrant-client", marker = "extra == 'db-search-compute'" },
+    { name = "qdrant-client", marker = "extra == 'dev'" },
     { name = "qdrant-client", extras = ["fastembed"], marker = "extra == 'all'" },
-    { name = "qdrant-client", extras = ["fastembed"], marker = "extra == 'db-search'" },
-    { name = "qdrant-client", extras = ["fastembed"], marker = "extra == 'dev'" },
+    { name = "qdrant-client", extras = ["fastembed"], marker = "extra == 'db-search-compute'" },
     { name = "ranx", marker = "extra == 'all'" },
-    { name = "ranx", marker = "extra == 'db-search'" },
-    { name = "ranx", marker = "extra == 'dev'" },
+    { name = "ranx", marker = "extra == 'db-search-compute'" },
     { name = "ranx", marker = "extra == 'metrics'" },
     { name = "ranx", marker = "extra == 'semantic'" },
     { name = "regex", marker = "extra == 'all'" },
     { name = "regex", marker = "extra == 'patterns'" },
-    { name = "semver", marker = "extra == 'all'" },
-    { name = "semver", marker = "extra == 'dev'" },
-    { name = "semver", marker = "extra == 'infra'" },
-    { name = "semver", marker = "extra == 'version-dev'" },
+    { name = "ripgrep-rs", marker = "extra == 'all'" },
+    { name = "ripgrep-rs", marker = "extra == 'dev'" },
+    { name = "ripgrep-rs", marker = "extra == 'path-search'" },
+    { name = "semver" },
     { name = "sentence-transformers", marker = "extra == 'all'" },
     { name = "sentence-transformers", marker = "extra == 'semantic'" },
     { name = "setuptools", marker = "extra == 'all'" },
@@ -481,11 +538,13 @@ requires-dist = [
     { name = "sre-yield", marker = "extra == 'all'" },
     { name = "sre-yield", marker = "extra == 'augmentation'" },
     { name = "tabulate", marker = "extra == 'all'" },
-    { name = "tabulate", marker = "extra == 'db-search'" },
-    { name = "tabulate", marker = "extra == 'dev'" },
+    { name = "tabulate", marker = "extra == 'db-search-compute'" },
     { name = "tabulate", marker = "extra == 'metrics'" },
     { name = "tabulate", marker = "extra == 'semantic'" },
     { name = "tabulate", marker = "extra == 'tabular'" },
+    { name = "tappack", marker = "extra == 'all'", specifier = ">=1.0.2" },
+    { name = "tappack", marker = "extra == 'dev'", specifier = ">=1.0.2" },
+    { name = "tappack", marker = "extra == 'infra'", specifier = ">=1.0.2" },
     { name = "tinynetrc", marker = "extra == 'all'" },
     { name = "tinynetrc", marker = "extra == 'netrc'" },
     { name = "tinynetrc", marker = "extra == 'spaces'" },
@@ -497,18 +556,15 @@ requires-dist = [
     { name = "tomlkit", marker = "extra == 'toml-write'" },
     { name = "torch", marker = "extra == 'all'", specifier = ">=2.12" },
     { name = "torch", marker = "extra == 'compute'", specifier = ">=2.12" },
-    { name = "torch", marker = "extra == 'db-search'", specifier = ">=2.12" },
-    { name = "torch", marker = "extra == 'dev'", specifier = ">=2.12" },
+    { name = "torch", marker = "extra == 'db-search-compute'", specifier = ">=2.12" },
     { name = "torchaudio", marker = "extra == 'ai'" },
     { name = "torchaudio", marker = "extra == 'all'" },
     { name = "torchaudio", marker = "extra == 'compute'" },
-    { name = "torchaudio", marker = "extra == 'db-search'" },
-    { name = "torchaudio", marker = "extra == 'dev'" },
+    { name = "torchaudio", marker = "extra == 'db-search-compute'" },
     { name = "torchvision", marker = "extra == 'ai'" },
     { name = "torchvision", marker = "extra == 'all'" },
     { name = "torchvision", marker = "extra == 'compute'" },
-    { name = "torchvision", marker = "extra == 'db-search'" },
-    { name = "torchvision", marker = "extra == 'dev'" },
+    { name = "torchvision", marker = "extra == 'db-search-compute'" },
     { name = "transformers", extras = ["sentencepiece"], marker = "extra == 'ai'" },
     { name = "transformers", extras = ["sentencepiece"], marker = "extra == 'all'" },
     { name = "twine", marker = "extra == 'all'" },
@@ -531,17 +587,18 @@ requires-dist = [
     { name = "yamlscript", marker = "extra == 'yaml'", specifier = ">=0.2.20" },
     { name = "yamlscript", marker = "extra == 'yml'", specifier = ">=0.2.20" },
 ]
-provides-extras = ["compute", "dev", "test", "yml", "yaml", "logging", "parallel", "tokenization", "augmentation", "process", "profiling", "docker-client", "unicode", "version", "version-dev", "spaces", "netrc", "hfh", "merging", "api", "api-mcp", "dm", "ai", "openai-api", "ai-client", "json-fix", "semantic", "metrics", "tabular", "html", "interface", "google-api", "caching", "pdf", "debug", "sets", "path-app", "path-type", "dns", "dhcp", "patterns", "http", "setup", "webhook", "browsers", "db", "db-document", "db-search", "mqtt", "av", "env", "env-io", "toml", "toml-write", "ha", "ha-api", "doc", "youtube", "infra", "vcs", "tasmota", "encrypt", "secrets", "sec", "cli", "all"]
+provides-extras = ["path-search", "compute", "dev", "test", "yml", "yaml", "logging", "parallel", "tokenization", "augmentation", "process", "profiling", "docker-client", "unicode", "spaces", "netrc", "hfh", "merging", "api", "api-mcp", "dm", "ai", "openai-api", "semantic", "metrics", "tabular", "html", "interface", "google-api", "caching", "pdf", "debug", "sets", "path-app", "path-type", "dns", "dhcp", "patterns", "http", "setup", "webhook", "browsers", "db", "db-document", "db-search", "db-search-compute", "mqtt", "av", "env", "env-io", "toml", "toml-write", "ha", "ha-api", "doc", "youtube", "infra", "vcs", "tasmota", "encrypt", "secrets", "sec", "cli", "all"]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "beanie" },
     { name = "build" },
-    { name = "deepdiff" },
     { name = "deepmerge" },
     { name = "dotenv" },
     { name = "fastapi" },
-    { name = "flagembedding" },
+    { name = "flet", extras = ["all"], specifier = ">=1.1.0" },
+    { name = "flet-video" },
+    { name = "flet-webview" },
     { name = "httpx" },
     { name = "httpx-retries" },
     { name = "logfire" },
@@ -552,10 +609,9 @@ dev = [
     { name = "mkdocs-include-dir-to-nav" },
     { name = "mkdocs-material" },
     { name = "mkdocstrings", extras = ["python"] },
-    { name = "odfpy" },
-    { name = "openpyxl" },
+    { name = "opentelemetry-exporter-otlp-proto-http" },
+    { name = "opentelemetry-sdk" },
     { name = "packaging" },
-    { name = "pandas" },
     { name = "pycountry" },
     { name = "pydantic" },
     { name = "pydantic-extra-types" },
@@ -568,15 +624,11 @@ dev = [
     { name = "pytest-cov" },
     { name = "python-on-whales" },
     { name = "pyyaml" },
-    { name = "qdrant-client", extras = ["fastembed"] },
-    { name = "ranx" },
-    { name = "semver" },
+    { name = "qdrant-client" },
+    { name = "ripgrep-rs" },
     { name = "setuptools" },
-    { name = "tabulate" },
+    { name = "tappack", specifier = ">=1.0.2" },
     { name = "tomlkit" },
-    { name = "torch", specifier = ">=2.12" },
-    { name = "torchaudio" },
-    { name = "torchvision" },
     { name = "twine" },
     { name = "uvicorn", extras = ["standard"] },
     { name = "yamlscript", specifier = ">=0.2.20" },
@@ -668,13 +720,17 @@ wheels = [
 
 [[package]]
 name = "hold"
-version = "0.1.0"
+version = "0.1.3"
 source = { editable = "." }
 dependencies = [
-    { name = "corio", extra = ["api", "caching", "debug", "dns", "http", "logging", "patterns", "sets", "version-dev", "yaml"] },
+    { name = "corio", extra = ["api", "caching", "debug", "dns", "http", "patterns", "sets", "yaml"] },
 ]
 
 [package.optional-dependencies]
+all = [
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+]
 test = [
     { name = "pytest" },
     { name = "pytest-asyncio" },
@@ -682,11 +738,13 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "corio", extras = ["api", "caching", "debug", "dns", "http", "logging", "patterns", "sets", "version-dev", "yaml"], editable = "../corio" },
+    { name = "corio", extras = ["api", "caching", "debug", "dns", "http", "patterns", "sets", "yaml"], editable = "../corio" },
+    { name = "pytest", marker = "extra == 'all'" },
     { name = "pytest", marker = "extra == 'test'" },
+    { name = "pytest-asyncio", marker = "extra == 'all'" },
     { name = "pytest-asyncio", marker = "extra == 'test'" },
 ]
-provides-extras = ["test"]
+provides-extras = ["test", "all"]
 
 [[package]]
 name = "hpack"
