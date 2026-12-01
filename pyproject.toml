@@ -19,7 +19,7 @@ is_dockerhub = false
 [tool.corio.metadata.setup]
 
 [tool.corio.dependencies]
-install = ["corio[api,caching,debug,dns,http,patterns,sets,yaml]~=2.21.5"]
+install = ["corio[api,caching,debug,dns,http,patterns,sets,yaml]~=2.21.6"]
 test = ["pytest", "pytest-asyncio"]
 
 [tool.corio.test-envs]
@@ -71,7 +71,7 @@ readme = "README.md"
 license = "Apache-2.0"
 keywords = ["dns", "ad blocking", "home lab", "rewrite", "dns over https"]
 requires-python = ">=3.14"
-dependencies = ["corio[api,caching,debug,dns,http,patterns,sets,yaml]~=2.21.5"]
+dependencies = ["corio[api,caching,debug,dns,http,patterns,sets,yaml]~=2.21.6"]
 
 [project.optional-dependencies]
 test = ["pytest", "pytest-asyncio"]

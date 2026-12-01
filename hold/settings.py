@@ -1,17 +1,25 @@
+from dataclasses import dataclass
 from functools import cached_property
 
 import corio
 from corio import caching, sets, Path
 
+from hold.constants import LOOPBACK_HOST
 from hold.paths import paths
 from hold.proxy import AdBlockDoHProxy
 
+
+@dataclass(frozen=True)
+class APISettings:
+    host: str = LOOPBACK_HOST
+    port: int | None = None
 
 
 class Settings(sets.Base,cli_parse_args=True):
     paths = paths
     cache: Path|None=paths.cache
     server: AdBlockDoHProxy
+    api: APISettings = APISettings()
 
     @cached_property
     def disk(self):
@@ -31,9 +39,9 @@ class Settings(sets.Base,cli_parse_args=True):
         logger.debug(f'{paths.settings.exists()=} {str(paths.settings)=}')
 
         logger.info(f'Launching server...')
-        from hold.api import DNS
+        from hold.api import DnsApi
 
         try:
-            await DNS.start(self.server)
+            await DnsApi(self).start()
         except KeyboardInterrupt:
             logger.info(f'Closed {paths.name}.')

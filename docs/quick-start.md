@@ -33,8 +33,9 @@ Query it with `dig`:
 dig @127.0.0.1 -p 5353 api.service A
 ```
 
-Once the configuration works, point a router, local DNS forwarder, or selected
-clients at `hold`. Binding directly to port 53 and installing `hold` as a service are
+To serve other devices, set `server.host` to this machine's LAN IP and restart
+`hold`. Point those devices at that IP for DNS. Leave `api.host` at its default
+to keep the control API local. Binding directly to port 53 and installing `hold` as a service are
 host-specific deployment tasks.
 
 ## Next steps

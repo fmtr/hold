@@ -1,3 +1,7 @@
+api:
+  host: 127.0.0.1
+  # port: 8080  # Omit to use 8004 (9004 in development).
+
 server:
   host: 127.0.0.1
   port: 53

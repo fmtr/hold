@@ -17,7 +17,12 @@ docs/settings.example.yaml
 
 ## Main sections
 
-- `server.host` and `server.port` select the DNS listening address.
+- `server.host` selects the DNS listening address (default `127.0.0.1`). Set it
+  to your LAN address to answer DNS queries from other devices. `server.port`
+  selects the DNS port.
+- `api.host` selects the control API listening address (default `127.0.0.1`).
+  `api.port` selects the control API port (default `8004`, or `9004` in
+  development). Neither API setting changes the DNS listener.
 - `server.rewriter` contains the ordered rewrite rules and the downloaded
   blocklist. See [Blocking](blocking.md) for supported lists and matching
   behaviour.

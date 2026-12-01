@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from hold.api import DNS, RefreshBlocklist, ToggleBlocking
+from hold.api import DnsApi, RefreshBlocklist, ToggleBlocking
 
 
 @pytest.mark.asyncio
@@ -75,5 +75,5 @@ async def test_startup_blocklist_load_waits_until_dns_is_serving():
             dns_started = True
 
     api = SimpleNamespace(dns_server=Server())
-    assert await DNS.load_blocklist(api) == 17
+    assert await DnsApi.load_blocklist(api) == 17
     assert refreshed_after_start

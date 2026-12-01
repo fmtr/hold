@@ -4,7 +4,7 @@ from functools import cached_property
 from corio import dns
 from hold import caching
 from hold.client import Upstreams
-from hold.constants import BLACKHOLE
+from hold.constants import BLACKHOLE, LOOPBACK_HOST
 from hold.obs import logger
 from hold.transformer import KeyDNS, TransformerDNS
 
@@ -13,6 +13,7 @@ Request, Response, Exchange = dns.dm.Request, dns.dm.Response, dns.dm.Exchange
 
 @dataclass(kw_only=True, eq=False)
 class AdBlockDoHProxy(dns.proxy.Proxy):
+    host: str = LOOPBACK_HOST
     rewriter: TransformerDNS
     client: Upstreams | dns.client.HTTP
     is_block_enabled: bool = True

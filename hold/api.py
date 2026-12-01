@@ -2,21 +2,25 @@ from __future__ import annotations
 
 import asyncio
 from functools import cached_property
+from typing import TYPE_CHECKING
 
 from corio import api, env
 from corio.constants import Constants
 from hold.obs import logger
 from hold.paths import paths
 
+if TYPE_CHECKING:
+    from hold.settings import Settings
 
-class DNS(api.Base):
-    TITLE = paths.name
+
+class DnsApi(api.Base):
+    TITLE = f'{paths.name} control API'
     URL_DOCS = '/'
     PORT = api.Base.PORT + paths.metadata.port + (1000*int(env.IS_DEV))
 
-    def __init__(self, dns_server):
-        super().__init__()
-        self.dns_server = dns_server
+    def __init__(self, settings: Settings):
+        super().__init__(host=settings.api.host, port=settings.api.port)
+        self.dns_server = settings.server
 
     @cached_property
     def ENDPOINTS(self):
@@ -37,9 +41,7 @@ class DNS(api.Base):
         with logger.span(f'Loading blocklist...'):
             return await asyncio.to_thread(self.dns_server.rewriter.refresh_blocklist)
 
-    @classmethod
-    async def start(cls, server):
-        self = cls(server)
+    async def start(self):
         await asyncio.gather(
             self.launch(),
             self.dns_server.start(),
@@ -110,7 +112,3 @@ class RefreshBlocklist(PostEndpoint):
             self.api.dns_server.cache.clear()
 
         return length
-
-
-if __name__ == '__main__':
-    asyncio.run(DNS.start())
