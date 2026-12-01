@@ -410,6 +410,8 @@
       
         
       
+        
+      
     
     
     
@@ -562,6 +564,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/0.1.5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.1.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -609,9 +639,9 @@
 
 <h1 id="control-api">Control API</h1>
 <p><code>hold</code> launches an HTTP control API alongside the DNS server. The API listens
-on <code>127.0.0.1</code> by default, independently of the DNS <code>server.host</code> setting.
-Open <code>http://127.0.0.1:8004/</code> (<code>9004</code> in development mode) on the same host
-to use the interactive docs. The following endpoints accept <code>POST</code> requests:</p>
+on <code>127.0.0.1:8004</code> by default (<code>9004</code> in development mode). Set <code>api.host</code>
+and <code>api.port</code> independently of the DNS settings. To use the interactive docs,
+open <code>/</code> at the configured API address, for example <code>http://127.0.0.1:8004/</code>. The following endpoints accept <code>POST</code> requests:</p>
 <table>
 <thead>
 <tr>

@@ -469,6 +469,8 @@
       
         
       
+        
+      
     
     
     
@@ -621,6 +623,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/0.1.5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.1.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -702,7 +732,11 @@ explicit path makes service deployments predictable:</p>
 <div class="language-console highlight"><pre><span></span><code><span class="go">hold --config /etc/hold/settings.yaml</span>
 </code></pre></div>
 <p>The complete starter configuration is embedded below.</p>
-<div class="language-yaml highlight"><pre><span></span><code><span class="nt">server</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">api</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">127.0.0.1</span>
+<span class="w">  </span><span class="c1"># port: 8080  # Omit to use 8004 (9004 in development).</span>
+
+<span class="nt">server</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">127.0.0.1</span>
 <span class="w">  </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">53</span>
 
@@ -748,7 +782,12 @@ explicit path makes service deployments predictable:</p>
 </code></pre></div>
 <h2 id="main-sections">Main sections</h2>
 <ul>
-<li><code>server.host</code> and <code>server.port</code> select the DNS listening address.</li>
+<li><code>server.host</code> selects the DNS listening address (default <code>127.0.0.1</code>). Set it
+  to your LAN address to answer DNS queries from other devices. <code>server.port</code>
+  selects the DNS port.</li>
+<li><code>api.host</code> selects the control API listening address (default <code>127.0.0.1</code>).
+  <code>api.port</code> selects the control API port (default <code>8004</code>, or <code>9004</code> in
+  development). Neither API setting changes the DNS listener.</li>
 <li><code>server.rewriter</code> contains the ordered rewrite rules and the downloaded
   blocklist. See <a href="../blocking/">Blocking</a> for supported lists and matching
   behaviour.</li>

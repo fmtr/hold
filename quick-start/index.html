@@ -480,6 +480,8 @@
       
         
       
+        
+      
     
     
     
@@ -632,6 +634,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/0.1.5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.1.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -740,8 +770,9 @@ port for an initial test. The <code>--server</code> value is merged over the YAM
 <p>Query it with <code>dig</code>:</p>
 <div class="language-console highlight"><pre><span></span><code><span class="go">dig @127.0.0.1 -p 5353 api.service A</span>
 </code></pre></div>
-<p>Once the configuration works, point a router, local DNS forwarder, or selected
-clients at <code>hold</code>. Binding directly to port 53 and installing <code>hold</code> as a service are
+<p>To serve other devices, set <code>server.host</code> to this machine's LAN IP and restart
+<code>hold</code>. Point those devices at that IP for DNS. Leave <code>api.host</code> at its default
+to keep the control API local. Binding directly to port 53 and installing <code>hold</code> as a service are
 host-specific deployment tasks.</p>
 <h2 id="next-steps">Next steps</h2>
 <ul>
