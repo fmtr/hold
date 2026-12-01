@@ -1,7 +1,9 @@
 # Control API
 
-`hold` launches a small HTTP control API alongside the DNS server. It provides
-the following `POST` endpoints:
+`hold` launches an HTTP control API alongside the DNS server. The API listens
+on `127.0.0.1` by default, independently of the DNS `server.host` setting.
+Open `http://127.0.0.1:8004/` (`9004` in development mode) on the same host
+to use the interactive docs. The following endpoints accept `POST` requests:
 
 | Endpoint | Action |
 | --- | --- |
