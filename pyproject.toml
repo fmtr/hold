@@ -3,7 +3,7 @@ requires = ["setuptools>=82", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.corio.metadata]
-version = "0.1.3"
+version = "0.1.4"
 port = 4
 base = "python"
 description = "A small, rule-driven DNS server for home labs"
@@ -65,7 +65,7 @@ asyncio_default_fixture_loop_scope = "function"
 
 [project]
 name = "hold"
-version = "0.1.3"
+version = "0.1.4"
 description = "A small, rule-driven DNS server for home labs"
 readme = "README.md"
 license = "Apache-2.0"
