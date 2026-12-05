@@ -471,6 +471,8 @@
       
         
       
+        
+      
     
     
     
@@ -651,6 +653,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/0.1.6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.1.6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -784,7 +814,8 @@ explicit path makes service deployments predictable:</p>
 <ul>
 <li><code>server.host</code> selects the DNS listening address (default <code>127.0.0.1</code>). Set it
   to your LAN address to answer DNS queries from other devices. <code>server.port</code>
-  selects the DNS port.</li>
+  selects the DNS port. On Linux, use <code>0.0.0.0</code> to listen on all IPv4 addresses;
+  each reply comes from the address the client queried.</li>
 <li><code>api.host</code> selects the control API listening address (default <code>127.0.0.1</code>).
   <code>api.port</code> selects the control API port (default <code>8004</code>, or <code>9004</code> in
   development). Neither API setting changes the DNS listener.</li>
