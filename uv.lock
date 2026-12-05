@@ -132,7 +132,7 @@ wheels = [
 
 [[package]]
 name = "corio"
-version = "2.21.6"
+version = "2.21.10"
 source = { editable = "../corio" }
 dependencies = [
     { name = "cached-classproperty" },
@@ -353,6 +353,10 @@ requires-dist = [
     { name = "mkdocs-material", marker = "extra == 'dev'" },
     { name = "mkdocs-material", marker = "extra == 'doc'" },
     { name = "mkdocs-material", marker = "extra == 'infra'" },
+    { name = "mkdocs-nav-weight", marker = "extra == 'all'" },
+    { name = "mkdocs-nav-weight", marker = "extra == 'dev'" },
+    { name = "mkdocs-nav-weight", marker = "extra == 'doc'" },
+    { name = "mkdocs-nav-weight", marker = "extra == 'infra'" },
     { name = "mkdocstrings", extras = ["python"], marker = "extra == 'all'" },
     { name = "mkdocstrings", extras = ["python"], marker = "extra == 'dev'" },
     { name = "mkdocstrings", extras = ["python"], marker = "extra == 'doc'" },
@@ -413,8 +417,8 @@ requires-dist = [
     { name = "pandas", marker = "extra == 'tabular'" },
     { name = "peft", marker = "extra == 'ai'" },
     { name = "peft", marker = "extra == 'all'" },
-    { name = "playwright", marker = "extra == 'all'", specifier = "==1.61.0" },
-    { name = "playwright", marker = "extra == 'browsers'", specifier = "==1.61.0" },
+    { name = "playwright", marker = "extra == 'all'", specifier = "==1.64.1" },
+    { name = "playwright", marker = "extra == 'browsers'", specifier = "==1.64.1" },
     { name = "pycountry", marker = "extra == 'ai'" },
     { name = "pycountry", marker = "extra == 'all'" },
     { name = "pycountry", marker = "extra == 'api'" },
@@ -608,6 +612,7 @@ dev = [
     { name = "mkdocs" },
     { name = "mkdocs-include-dir-to-nav" },
     { name = "mkdocs-material" },
+    { name = "mkdocs-nav-weight" },
     { name = "mkdocstrings", extras = ["python"] },
     { name = "opentelemetry-exporter-otlp-proto-http" },
     { name = "opentelemetry-sdk" },
@@ -720,7 +725,7 @@ wheels = [
 
 [[package]]
 name = "hold"
-version = "0.1.4"
+version = "0.1.5"
 source = { editable = "." }
 dependencies = [
     { name = "corio", extra = ["api", "caching", "debug", "dns", "http", "patterns", "sets", "yaml"] },
