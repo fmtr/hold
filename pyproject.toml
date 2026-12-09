@@ -19,7 +19,7 @@ is_dockerhub = false
 [tool.corio.metadata.setup]
 
 [tool.corio.dependencies]
-install = ["corio[api,caching,debug,dns,http,patterns,sets,yaml]~=2.21.10"]
+install = ["corio[api,caching,debug,dns,http,patterns,sets,yaml]~=2.21.13"]
 test = ["pytest", "pytest-asyncio"]
 
 [tool.corio.test-envs]
@@ -50,14 +50,14 @@ env_list = ["prod"]
 [tool.tox.env.dev]
 description = "Run hold tests."
 deps = ["-e ../corio[api,caching,debug,dns,http,patterns,sets,yaml]", "pytest", "pytest-asyncio"]
-commands = [["python", "-m", "pytest", "-q", "{posargs:hold/tests}"]]
+commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["hold/tests"], extend = true}]]
 install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
 skip_install = true
 
 [tool.tox.env.prod]
 description = "Run hold tests."
 deps = ["pytest", "pytest-asyncio"]
-commands = [["python", "-m", "pytest", "-q", "{posargs:hold/tests}"]]
+commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["hold/tests"], extend = true}]]
 install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
 
 [tool.pytest.ini_options]
@@ -71,7 +71,7 @@ readme = "README.md"
 license = "Apache-2.0"
 keywords = ["dns", "ad blocking", "home lab", "rewrite", "dns over https"]
 requires-python = ">=3.14"
-dependencies = ["corio[api,caching,debug,dns,http,patterns,sets,yaml]~=2.21.10"]
+dependencies = ["corio[api,caching,debug,dns,http,patterns,sets,yaml]~=2.21.13"]
 
 [project.optional-dependencies]
 test = ["pytest", "pytest-asyncio"]
