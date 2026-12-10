@@ -13,8 +13,10 @@ such as:
 ads.example CNAME .
 ```
 
-The first field is treated as the blocked domain. Queries for that domain or any
-of its subdomains are blocked for `A`, `AAAA`, and `CNAME` records. Plain
+The first field is treated as the blocked domain, including names that begin
+with `NS`. An ownerless `NS` record such as `NS ns.example.` is zone metadata
+and is skipped. Queries for a blocked domain or any of its subdomains are
+blocked for `A`, `AAAA`, and `CNAME` records. Plain
 one-domain-per-line lists, hosts files, and Adblock Plus filter syntax are not
 currently supported.
 

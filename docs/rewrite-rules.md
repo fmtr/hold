@@ -73,9 +73,10 @@ rewriter:
       target: BLACKHOLE
 ```
 
-Rule order matters when source patterns overlap. Prefer narrow patterns and test
-each chain independently. Circular rewrite chains are detected and rejected,
-rather than being followed forever.
+When source patterns overlap, the first matching rewrite rule wins. Put narrow
+rules before broader ones. With recursion disabled, a question that matches no
+rule is forwarded unchanged by default. Circular rewrite chains are detected
+and rejected, rather than being followed forever.
 
 ## Upstream routing
 

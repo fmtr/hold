@@ -18,10 +18,6 @@ is_dockerhub = false
 
 [tool.corio.metadata.setup]
 
-[tool.corio.dependencies]
-install = ["corio[api,caching,debug,dns,http,patterns,sets,yaml]~=2.21.13"]
-test = ["pytest", "pytest-asyncio"]
-
 [tool.corio.test-envs]
 dev = ["dev"]
 
@@ -49,14 +45,14 @@ env_list = ["prod"]
 
 [tool.tox.env.dev]
 description = "Run hold tests."
-deps = ["-e ../corio[api,caching,debug,dns,http,patterns,sets,yaml]", "pytest", "pytest-asyncio"]
+deps = ["-e ../corio[api,caching,debug,dns,http,patterns,sets,test,yaml]"]
 commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["hold/tests"], extend = true}]]
 install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
 skip_install = true
 
 [tool.tox.env.prod]
 description = "Run hold tests."
-deps = ["pytest", "pytest-asyncio"]
+deps = ["corio[test]~=2.21.13"]
 commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["hold/tests"], extend = true}]]
 install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
 
@@ -74,8 +70,7 @@ requires-python = ">=3.14"
 dependencies = ["corio[api,caching,debug,dns,http,patterns,sets,yaml]~=2.21.13"]
 
 [project.optional-dependencies]
-test = ["pytest", "pytest-asyncio"]
-all = ["pytest", "pytest-asyncio"]
+test = ["corio[test]~=2.21.13"]
 
 [[project.authors]]
 name = "Frontmatter AI"

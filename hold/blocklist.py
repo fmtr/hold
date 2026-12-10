@@ -23,7 +23,7 @@ class HTTPClientBlocklist(https.Client):
 
 @dataclass
 class BlockList:
-    SPECIALS = ('$', '@', '*', ' ', ';', 'NS')
+    SPECIALS = ('$', '@', '*', ';')
     CLIENT = HTTPClientBlocklist()
     RECORDS = frozenset({'A', 'AAAA', 'CNAME'})
 
@@ -57,10 +57,15 @@ class BlockList:
             if not line:
                 continue
 
-            if any(line.startswith(special) for special in self.SPECIALS):
+            if line.startswith(self.SPECIALS):
                 continue
 
-            domain, _, _ = line.split()
+            fields = line.split()
+            # An ownerless NS record is metadata, not a three-field policy row.
+            if len(fields) == 2 and fields[0].upper() == 'NS':
+                continue
+
+            domain, _, _ = fields
             domains.append(f'{domain}.')
 
             if limit and len(domains) == limit:

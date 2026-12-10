@@ -1,5 +1,6 @@
 from dataclasses import dataclass
-from typing import Self, List
+from functools import cached_property
+from typing import Self
 
 from corio import dns, patterns as patterns_corio
 from corio.dns.client import Plain
@@ -68,11 +69,32 @@ class RuleUpstream(RuleDNS):
 
 @dataclass
 class TransformerDNS(patterns_corio.Transformer):
-    items: List[RuleDNS]
+    items: list[RuleDNS]
     blocklist: BlockList
 
-    def __post_init__(self):
-        super().__post_init__()
+    @cached_property
+    def pattern(self) -> str:
+        """
+
+        Compile alternatives in configured order so the first matching rule wins.
+
+        """
+        alternatives = [
+            patterns_corio.MASK_NAMED.format(
+                key=f'{self.PREFIX_GROUP}{index}',
+                pattern=rule.source.pattern,
+            )
+            for index, rule in enumerate(self.items)
+        ]
+        combined = '|'.join(alternatives)
+        pattern = patterns_corio.MASK_GROUP.format(pattern=combined)
+        return pattern
+
+    def get_default(self, key: KeyDNS) -> KeyDNS | str:
+        if self.default is None:
+            return key
+
+        return super().get_default(key)
 
     def refresh_blocklist(self, *, clear=False):
         if clear:
